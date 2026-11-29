@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaranya Boutique | Handpicked Ethnic & Custom Tailoring</title>
+  <style>
+    :root {
+      --bg: #fdfaf7;
+      --surface: #ffffff;
+      --primary: #7c2d36;
+      --primary-dark: #5c1f26;
+      --accent: #b88958;
+      --text: #2b211e;
+      --muted: #6e5f5b;
+      --border: #eadfd7;
+      --whatsapp: #1f8b4c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+
+    .top-strip {
+      background: var(--primary-dark);
+      color: #f9efe8;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+    .brand span { color: var(--accent); font-weight: 500; }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 44px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #f6ebe2 0%, #fdfaf7 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: #efe0d3;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 1.85rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 32px 20px; }
+    .section-title {
+      font-size: 1.38rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .sort-select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      padding: 7px 15px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .img-wrap {
+      position: relative;
+      height: 210px;
+      background: #f3e6dc;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-fallback-label {
+      position: absolute;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(124, 45, 54, 0.35);
+      pointer-events: none;
+    }
+    .quick-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .card-body { padding: 15px; }
+    .tag {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .card h3 { font-size: 1.03rem; margin: 4px 0; cursor: pointer; }
+    .card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .price { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+    select.size-select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      background: #fff;
+    }
+    .add-btn {
+      width: 100%;
+      padding: 9px;
+      background: #f5ebe3;
+      color: var(--primary-dark);
+      border: 1px solid #e2cfc0;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--primary); color: #fff; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .review-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #f2eae4;
+    }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .stars { color: #d48c2a; font-size: 0.88rem; margin-bottom: 3px; }
+    .store-list { list-style: none; margin-top: 10px; }
+    .store-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f4ece6;
+      font-size: 0.92rem;
+    }
+    .store-list li:last-child { border-bottom: none; }
+
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #1f6e43;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #2b211e;
+      color: #e9dfd9;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      margin-top: 30px;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      z-index: 150;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      justify-content: flex-end;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.center {
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quick-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+    .quick-modal img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .quick-body { padding: 18px; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .cart-items { flex: 1; overflow-y: auto; padding: 14px 0; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f2eae4;
+      font-size: 0.9rem;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #b42318;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">Custom Bridal Blouse Stitching &amp; Pan-India Shipping Available</div>
+
+  <header>
+    <div class="brand">AARANYA <span>BOUTIQUE</span></div>
+    <button type="button" class="cart-btn" id="openCartBtn">Shortlist (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <span class="badge">New Festive &amp; Custom Collection</span>
+    <h1>Handcrafted Ethnic Wear &amp; Custom Tailoring</h1>
+    <p>Curated silk sarees, designer kurtis, and precision bridal blouse stitching—browse ready pieces or book a custom fitting in seconds.</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn btn-primary">Explore Collection</a>
+      <a href="#custom" class="btn btn-outline">Book Custom Stitching</a>
+    </div>
+  </section>
+
+  <main class="container" id="collection">
+    <h2 class="section-title">Featured Collection</h2>
+    <p class="section-sub">Tap any outfit for details, pick your size, and build your shortlist to enquire directly.</p>
+
+    <div class="controls-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search sarees, kurtis, bridal..." />
+      <select id="sortSelect" class="sort-select">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button type="button" class="filter-btn active" data-cat="all">All Pieces</button>
+      <button type="button" class="filter-btn" data-cat="silk">Silk &amp; Festive</button>
+      <button type="button" class="filter-btn" data-cat="kurti">Kurtis &amp; Sets</button>
+      <button type="button" class="filter-btn" data-cat="bridal">Bridal &amp; Custom</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <section class="container" style="padding-top: 10px;">
+    <div class="two-col">
+      <div class="info-card">
+        <h2 class="section-title">Client Love</h2>
+        <p class="section-sub">What local &amp; online shoppers say about us</p>
+        <div class="review-item">
+          <div class="stars">★★★★★</div>
+          <p style="font-size:0.9rem;">"Got my bridal Aari blouse stitched in 5 days—the fitting was exact on the very first trial."</p>
+          <small style="color:var(--muted);">— Kavya R., Bridal Client</small>
+        </div>
+        <div class="review-item">
+          <div class="stars">★★★★★</div>
+          <p style="font-size:0.9rem;">"Ordered two Chanderi kurti sets via WhatsApp shortlist. Fabric quality matched the photos."</p>
+          <small style="color:var(--muted);">— Meenakshi S., Regular Customer</small>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2 class="section-title">Visit Our Boutique</h2>
+        <p class="section-sub">Walk-ins &amp; custom measurement trials welcome</p>
+        <ul class="store-list">
+          <li><strong>Store Hours:</strong> Mon – Sat, 10:30 AM – 8:30 PM</li>
+          <li><strong>Location:</strong> 2nd Floor, Heritage Arcade, Main Market Road</li>
+          <li><strong>Custom Delivery:</strong> 4–7 working days for tailored blouses &amp; suits</li>
+          <li><strong>Instagram:</strong> @aaranyaboutique.studio</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="custom">
+    <h2 class="section-title">Custom Stitching &amp; Boutique Appointment</h2>
+    <p class="section-sub">Have fabric ready or want a custom-fitted outfit? Send your details below.</p>
+    <div class="booking-box">
+      <form id="bookingForm">
+        <div class="form-grid">
+          <input type="text" id="custName" placeholder="Your Name" required />
+          <input type="tel" id="custPhone" placeholder="Phone / WhatsApp Number" required />
+          <input type="text" id="outfitType" placeholder="Outfit Type (e.g., Aari Blouse, Anarkali)" required />
+        </div>
+        <textarea id="notes" rows="3" placeholder="Preferred date, fabric notes, or questions..."></textarea>
+        <div style="margin-top: 14px;">
+          <button type="submit" class="btn btn-primary">Request Appointment</button>
+        </div>
+        <div class="status-msg" id="bookingStatus"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Aaranya Boutique</strong> • Handpicked Ethnic Wear &amp; Custom Tailoring</p>
+    <p style="margin-top: 6px; opacity: 0.8;">Demo Showcase Website • Customizable for Any Local Boutique</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/919000000000?text=Hi%20Aaranya%20Boutique!%20I%20would%20like%20to%20enquire%20about%20your%20collection." target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+  <div class="modal-backdrop center" id="quickBackdrop">
+    <div class="quick-modal">
+      <img id="qvImg" src="" alt="" />
+      <div class="quick-body">
+        <span class="tag" id="qvTag"></span>
+        <h3 id="qvTitle" style="margin: 4px 0 6px;"></h3>
+        <p id="qvDesc" style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;"></p>
+        <p id="qvFabric" style="font-size:0.85rem;margin-bottom:14px;"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="price" id="qvPrice"></span>
+          <button type="button" class="btn btn-outline" style="padding:7px 14px;" id="closeQuickBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="drawerBackdrop">
+    <div class="drawer">
+      <div>
+        <div class="drawer-header">
+          <strong>Your Shortlisted Items</strong>
+          <button type="button" id="closeDrawerBtn" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">✕</button>
+        </div>
+        <div class="cart-items" id="cartList"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;">
+          <span>Estimated Total:</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="sendWaBtn">Send Enquiry Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const products = [
+        { id: 1, name: "Kanchipuram Tissue Silk Saree", category: "silk", price: 6490, label: "SILK", desc: "Handwoven zari border with matching unstitched blouse piece.", fabric: "Pure Mulberry & Tissue Silk • Dry Clean Only • 6.2m with Blouse", img: "https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&cs=tinysrgb&w=700" },
+        { id: 2, name: "Chanderi Handblock Kurti Set", category: "kurti", price: 1850, label: "KURTI", desc: "Breathable cotton-silk straight kurta with contrast dupatta.", fabric: "Handloom Chanderi Silk Cotton • Cotton Lining Included", img: "https://images.pexels.com/photos/1457983/pexels-photo-1457983.jpeg?auto=compress&cs=tinysrgb&w=700" },
+        { id: 3, name: "Bridal Maggam & Aari Blouse", category: "bridal", price: 3200, label: "BRIDAL", desc: "Custom-fitted bridal embroidery work tailored to your measurements.", fabric: "Raw Silk Base • Handcrafted Zardosi, Beads & Thread Work", img: "https://images.pexels.com/photos/1488463/pexels-photo-1488463.jpeg?auto=compress&cs=tinysrgb&w=700" },
+        { id: 4, name: "Banarasi Organza Festive Dupatta Set", category: "silk", price: 2790, label: "FESTIVE", desc: "Lightweight festive suit set with delicate floral weaving.", fabric: "Sheer Silk Organza • Scalloped Zari Border", img: "https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=700" },
+        { id: 5, name: "Mulmul Everyday Floral Anarkali", category: "kurti", price: 1490, label: "DAILY", desc: "Soft flared daily wear with side pocket detailing.", fabric: "100% Pure Jaipur Mulmul Cotton • Pre-washed & Soft", img: "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=700" },
+        { id: 6, name: "Custom Lehenga & Blouse Styling", category: "bridal", price: 5500, label: "CUSTOM", desc: "Made-to-order festive lehenga with personalized blouse design.", fabric: "Tussar & Georgette Options • Can-can & Custom Fit Included", img: "https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=700" }
+      ];
+
+      let currentCategory = "all";
+      let cart = [];
+
+      const grid = document.getElementById("productGrid");
+      const searchInput = document.getElementById("searchInput");
+      const sortSelect = document.getElementById("sortSelect");
+      const filterBar = document.getElementById("filterBar");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const quickBackdrop = document.getElementById("quickBackdrop");
+
+      function formatINR(num) {
+        return "₹" + Number(num).toLocaleString("en-IN");
+      }
+
+      function applyFilters() {
+        const query = (searchInput.value || "").toLowerCase().trim();
+        const sort = sortSelect.value;
+
+        let list = products.filter(function (p) {
+          const matchCat = currentCategory === "all" || p.category === currentCategory;
+          const matchText = p.name.toLowerCase().indexOf(query) !== -1 || p.desc.toLowerCase().indexOf(query) !== -1;
+          return matchCat && matchText;
+        });
+
+        if (sort === "low") list.sort(function (a, b) { return a.price - b.price; });
+        if (sort === "high") list.sort(function (a, b) { return b.price - a.price; });
+
+        renderProducts(list);
+      }
+
+      function renderProducts(list) {
+        if (!list.length) {
+          grid.innerHTML = '<p style="color:var(--muted);">No outfits match your filter or search.</p>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (p) {
+          return (
+            '<div class="card">' +
+              '<div>' +
+                '<div class="img-wrap" data-action="quick" data-id="' + p.id + '">' +
+                  '<span class="img-fallback-label">' + p.label + '</span>' +
+                  '<img src="' + p.img + '" alt="' + p.name + '" />' +
+                  '<span class="quick-pill">Quick View</span>' +
+                '</div>' +
+                '<div class="card-body">' +
+           
